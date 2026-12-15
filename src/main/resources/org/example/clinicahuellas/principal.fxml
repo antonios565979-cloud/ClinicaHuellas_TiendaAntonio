@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.clinicahuellas.controller.PrincipalController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <padding>
+                <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+            </padding>
+            <ImageView fx:id="imgLogo" fitHeight="56.0" pickOnBounds="true" preserveRatio="true" />
+            <Label text="Clínica Huellas" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblAlumno" text="Antonio Tienda Díaz" />
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <TextField fx:id="txtBuscar" promptText="Buscar por nombre..." HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="cmbEspecie" prefWidth="160.0" />
+                <Button onAction="#abrirAlta" text="+ Alta" />
+            </HBox>
+            <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tablaMascotas" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colNombre" prefWidth="180.0" text="Nombre" />
+                        <TableColumn fx:id="colEspecie" prefWidth="140.0" text="Especie" />
+                        <TableColumn fx:id="colDueno" prefWidth="180.0" text="Dueño" />
+                    </columns>
+                </TableView>
+                <VBox prefWidth="240.0" spacing="10.0">
+                    <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                    </padding>
+                    <Label text="Resumen" />
+                    <Label fx:id="lblResumenEspecies" wrapText="true" />
+                    <Separator />
+                    <Label text="Total facturado:" />
+                    <Label fx:id="lblTotalFacturado" text="0,00 €" />
+                    <Region VBox.vgrow="ALWAYS" />
+                    <Button maxWidth="Infinity" onAction="#abrirFicha" text="Ver ficha" />
+                    <Button maxWidth="Infinity" onAction="#eliminarMascota" text="Eliminar" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
